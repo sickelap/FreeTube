@@ -515,6 +515,18 @@ Settings:
     Export search history: Export search history
     All search history has been successfully imported: All search history has been successfully imported
     All search history has been successfully exported: All search history has been successfully exported
+  Sync Settings:
+    Sync Settings: Synchronisation
+    Enable: Enable Synchronisation
+    Subscriptions: Sync Subscriptions
+    Watch History: Sync Watch History
+    Playlists: Sync Playlists
+    Search History: Sync Search History
+    WebDav Base Url: WebDav Base Url
+    WebDav Sync Path: WebDav Sync Path
+    WebDav Username: WebDav Username
+    WebDav Password: WebDav Password
+    Test Sync: Test Sync
   Distraction Free Settings:
     Hide Live Chat: Hide Live Chat
     Hide Popular Videos: Hide Popular Videos

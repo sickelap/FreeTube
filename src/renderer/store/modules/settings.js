@@ -314,6 +314,17 @@ const state = {
   uiScale: 100,
   userPlaylistsSortBy: 'latest_played_first',
   userHistorySortBy: 'latest_played_first',
+  syncEnable: false,
+  syncEnabled: false,
+  syncWebDavUrl: 'https://your.webdav.server/path/to/webdav',
+  syncWebDavPath: '.freetube',
+  syncWebDavUseAuth: false,
+  syncWebDavUsername: '',
+  syncWebDavPassword: '',
+  syncSubscriptions: false,
+  syncWatchHistory: false,
+  syncSearchHistory: false,
+  syncPlaylists: false
 }
 
 const sideEffectHandlers = {

@@ -633,6 +633,20 @@ Settings:
     Unknown data key: Unknown data key
     How do I import my subscriptions?: How do I import my subscriptions?
     Manage Subscriptions: Manage Subscriptions
+  Sync Settings:
+    Sync Settings: Synchronization
+    Enable: Enable Synchronization
+    Subscriptions: Sync Subscriptions
+    Watch History: Sync Watch History
+    Playlists: Sync Playlists
+    Search History: Sync Search History
+    WebDav Base Url: WebDav Base Url
+    WebDav Sync Path: WebDav Sync Path
+    WebDav Use Auth: Use Authentication
+    WebDav Username: WebDav Username
+    WebDav Password: WebDav Password
+    Test Sync: Test Sync
+    WebDav Sync Active: WebDav synchronization is active
   Proxy Settings:
     Proxy Settings: Proxy
     Proxy Warning: FreeTube doesn't have a built-in proxy but can connect to an external proxy, such as one running on your machine like Tor or an external proxy such-as a SOCKS5 proxy provided by some VPNs. If enabled, make sure your proxy/Tor is configured properly, or FreeTube won't be able to fetch any data.

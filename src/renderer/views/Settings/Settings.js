@@ -8,6 +8,7 @@ import SubscriptionSettings from '../../components/SubscriptionSettings/Subscrip
 import DownloadSettings from '../../components/DownloadSettings/DownloadSettings.vue'
 import PrivacySettings from '../../components/PrivacySettings.vue'
 import DataSettings from '../../components/DataSettings/DataSettings.vue'
+import SyncSettings from '../../components/SyncSettings.vue'
 import DistractionSettings from '../../components/DistractionSettings/DistractionSettings.vue'
 import ProxySettings from '../../components/ProxySettings/ProxySettings.vue'
 import SponsorBlockSettings from '../../components/SponsorBlockSettings.vue'
@@ -31,6 +32,7 @@ export default defineComponent({
     'subscription-settings': SubscriptionSettings,
     'privacy-settings': PrivacySettings,
     'data-settings': DataSettings,
+    'sync-settings': SyncSettings,
     'distraction-settings': DistractionSettings,
     'sponsor-block-settings': SponsorBlockSettings,
     'parental-control-settings': ParentalControlSettings,
@@ -112,6 +114,11 @@ export default defineComponent({
           type: 'data-settings',
           title: this.$t('Settings.Data Settings.Data Settings'),
           icon: 'database'
+        },
+        {
+          type: 'sync-settings',
+          title: this.$t('Settings.Sync Settings.Sync Settings'),
+          icon: 'sync'
         },
         ...(process.env.IS_ELECTRON
           ? [
