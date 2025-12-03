@@ -307,6 +307,14 @@ const state = {
   generalAutoLoadMorePaginatedItemsEnabled: false,
   hideToTrayOnMinimize: false,
 
+  // WebDAV Sync
+  webdavEnabled: false,
+  webdavUrl: '',
+  webdavUsername: '',
+  webdavPassword: '',
+  webdavRemotePath: '/freetube',
+  webdavSyncIntervalMinutes: 15,
+
   // The settings below have side effects
   currentLocale: 'system',
   defaultInvidiousInstance: '',

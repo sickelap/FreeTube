@@ -86,6 +86,55 @@
       :option-values="WATCH_SEARCH_HISTORY_PROMPT_VALUES"
       @click="exportSearchHistory"
     />
+
+    <h4 class="groupTitle" v-if="usingElectron">
+      WebDAV Sync
+    </h4>
+    <FtFlexBox class="box" v-if="usingElectron">
+      <FtToggleSwitch
+        :label="'Enable WebDAV sync'"
+        :default-value="webdavEnabled"
+        :compact="false"
+        @change="onToggleWebdav"
+      />
+    </FtFlexBox>
+    <FtFlexBox class="box" v-if="usingElectron && webdavEnabled">
+      <FtInput
+        :placeholder="'WebDAV URL (e.g. https://example.com/remote.php/dav/files/user)'"
+        :value="webdavUrl"
+        :show-action-button="false"
+        @input="onWebdavUrl"
+      />
+      <FtInput
+        :placeholder="'Remote path (default /freetube)'"
+        :value="webdavRemotePath"
+        :show-action-button="false"
+        @input="onWebdavPath"
+      />
+      <FtInput
+        :placeholder="'Username'"
+        :value="webdavUsername"
+        :show-action-button="false"
+        @input="onWebdavUsername"
+      />
+      <FtInput
+        input-type="password"
+        :placeholder="'Password'"
+        :value="webdavPassword"
+        :show-action-button="false"
+        @input="onWebdavPassword"
+      />
+      <FtInput
+        :placeholder="'Sync interval (minutes)'"
+        :value="String(webdavSyncIntervalMinutes)"
+        :show-action-button="false"
+        @input="onWebdavInterval"
+      />
+    </FtFlexBox>
+    <FtFlexBox class="box" v-if="usingElectron && webdavEnabled">
+      <FtButton :label="'Test Connection'" @click="testWebdav" />
+      <FtButton :label="'Sync Now'" @click="syncWebdavNow" />
+    </FtFlexBox>
   </FtSettingsSection>
 </template>
 
@@ -98,6 +147,8 @@ import FtButton from '../FtButton/FtButton.vue'
 import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
 import FtPrompt from '../FtPrompt/FtPrompt.vue'
 import FtSettingsSection from '../FtSettingsSection/FtSettingsSection.vue'
+import FtInput from '../FtInput/FtInput.vue'
+import FtToggleSwitch from '../FtToggleSwitch/FtToggleSwitch.vue'
 
 import store from '../../store/index'
 

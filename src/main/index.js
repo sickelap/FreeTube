@@ -27,6 +27,7 @@ import contextMenu from 'electron-context-menu'
 
 import packageDetails from '../../package.json'
 import { generatePoToken } from './poTokenGenerator'
+import { initWebdavSync, syncNow as webdavSyncNow, testConnection as webdavTest, onSettingChanged as webdavOnSettingChanged } from './sync/webdav'
 
 const brotliDecompressAsync = promisify(brotliDecompress)
 
@@ -462,6 +463,9 @@ function runApp() {
         (permission === 'fileSystem' && !details.isDirectory)
       )
     })
+
+    // Initialize WebDAV sync
+    try { await initWebdavSync() } catch (_) { /* ignore init errors */ }
 
     session.defaultSession.on('file-system-access-restricted', (event, details, callback) => {
       if (!isFreeTubeUrl(details.origin)) {
@@ -1623,6 +1627,16 @@ function runApp() {
               }
               break
 
+            // WebDAV sync related settings
+            case 'webdavEnabled':
+            case 'webdavUrl':
+            case 'webdavUsername':
+            case 'webdavPassword':
+            case 'webdavRemotePath':
+            case 'webdavSyncIntervalMinutes':
+              try { await webdavOnSettingChanged(data._id, data.value) } catch (_) {}
+              break
+
             default:
               // Do nothing for unmatched settings
           }
@@ -1635,6 +1649,29 @@ function runApp() {
     } catch (err) {
       if (typeof err === 'string') throw err
       else throw err.toString()
+    }
+  })
+
+  // WebDAV sync IPC handlers
+  ipcMain.handle(IpcChannels.TEST_WEBDAV_CONNECTION, async (event) => {
+    if (!isFreeTubeUrl(event.senderFrame.url)) {
+      return
+    }
+    try {
+      return await webdavTest()
+    } catch (e) {
+      return { ok: false, error: String(e) }
+    }
+  })
+
+  ipcMain.handle(IpcChannels.TRIGGER_WEBDAV_SYNC_NOW, async (event) => {
+    if (!isFreeTubeUrl(event.senderFrame.url)) {
+      return
+    }
+    try {
+      return await webdavSyncNow()
+    } catch (e) {
+      return { ok: false, error: String(e) }
     }
   })
 
@@ -1657,6 +1694,8 @@ function runApp() {
             event,
             { event: SyncEvents.GENERAL.UPSERT, data }
           )
+          // Trigger background sync
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.GENERAL.OVERWRITE:
@@ -1666,6 +1705,7 @@ function runApp() {
             event,
             { event: SyncEvents.GENERAL.OVERWRITE, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.HISTORY.UPDATE_WATCH_PROGRESS:
@@ -1675,6 +1715,7 @@ function runApp() {
             event,
             { event: SyncEvents.HISTORY.UPDATE_WATCH_PROGRESS, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.HISTORY.UPDATE_PLAYLIST:
@@ -1684,6 +1725,7 @@ function runApp() {
             event,
             { event: SyncEvents.HISTORY.UPDATE_PLAYLIST, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.GENERAL.DELETE:
@@ -1693,6 +1735,7 @@ function runApp() {
             event,
             { event: SyncEvents.GENERAL.DELETE, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.GENERAL.DELETE_ALL:
@@ -1702,6 +1745,7 @@ function runApp() {
             event,
             { event: SyncEvents.GENERAL.DELETE_ALL }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         default:
@@ -1743,6 +1787,7 @@ function runApp() {
             event,
             { event: SyncEvents.GENERAL.UPSERT, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.PROFILES.ADD_CHANNEL:
@@ -1752,6 +1797,7 @@ function runApp() {
             event,
             { event: SyncEvents.PROFILES.ADD_CHANNEL, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.PROFILES.REMOVE_CHANNEL:
@@ -1761,6 +1807,7 @@ function runApp() {
             event,
             { event: SyncEvents.PROFILES.REMOVE_CHANNEL, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         case DBActions.GENERAL.DELETE:
@@ -1770,6 +1817,7 @@ function runApp() {
             event,
             { event: SyncEvents.GENERAL.DELETE, data }
           )
+          webdavSyncNow().catch(() => {})
           return null
 
         default:

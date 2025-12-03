@@ -46,6 +46,9 @@ const IpcChannels = {
   GET_SCREENSHOT_FALLBACK_FOLDER: 'get-screenshot-fallback-folder',
   CHOOSE_DEFAULT_FOLDER: 'choose-default-folder',
   WRITE_TO_DEFAULT_FOLDER: 'write-to-default-folder',
+  // WebDAV sync
+  TEST_WEBDAV_CONNECTION: 'test-webdav-connection',
+  TRIGGER_WEBDAV_SYNC_NOW: 'trigger-webdav-sync-now',
 }
 
 const DBActions = {

@@ -134,6 +134,14 @@ export default {
     await ipcRenderer.invoke(IpcChannels.WRITE_TO_DEFAULT_FOLDER, kind, filename, contents)
   },
 
+  // WebDAV
+  testWebdavConnection: () => {
+    return ipcRenderer.invoke(IpcChannels.TEST_WEBDAV_CONNECTION)
+  },
+  syncWebdavNow: () => {
+    return ipcRenderer.invoke(IpcChannels.TRIGGER_WEBDAV_SYNC_NOW)
+  },
+
   /**
    * @returns {Promise<string>}
    */
